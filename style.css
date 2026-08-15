@@ -1,0 +1,207 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 20%, #1b1b28 0%, #0e0e14 70%);
+  color: #e8e8f0;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.wrap {
+  text-align: center;
+  max-width: 640px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 26px;
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+
+h1 span {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: #ffd54a;
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  background: #1b1b26;
+  border: 1px solid #2a2a38;
+  padding: 10px 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #9a9ab0;
+}
+
+.hud-item b {
+  color: #ffd54a;
+  font-size: 18px;
+  margin-left: 4px;
+  min-width: 22px;
+  display: inline-block;
+  text-align: left;
+}
+
+.game-area {
+  position: relative;
+  line-height: 0;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+  border: 3px solid #2a2a38;
+  border-radius: 10px;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 8, 12, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-box {
+  background: #1b1b26;
+  padding: 28px 34px;
+  border-radius: 14px;
+  border: 1px solid #34344a;
+  max-width: 82%;
+}
+
+.overlay h2 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: #ffd54a;
+  letter-spacing: 2px;
+}
+
+.overlay p {
+  margin-bottom: 18px;
+  color: #b8b8c8;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+button {
+  cursor: pointer;
+  background: #ffd54a;
+  color: #1a1a1a;
+  border: none;
+  padding: 11px 26px;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 8px;
+  letter-spacing: 2px;
+  transition: background 0.15s, transform 0.05s;
+}
+
+button:hover {
+  background: #ffc41f;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.controls-info {
+  margin-top: 12px;
+  color: #8a8a9a;
+  font-size: 13px;
+}
+
+kbd {
+  background: #2a2a38;
+  border: 1px solid #3a3a4c;
+  border-bottom-width: 2px;
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin: 0 2px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.touch-controls {
+  display: none;
+  margin-top: 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 6px;
+  grid-template-areas:
+    ". up ."
+    "left down right";
+}
+
+.dpad button {
+  background: #2a2a38;
+  color: #fff;
+  font-size: 20px;
+  border: 1px solid #44445a;
+  border-radius: 10px;
+}
+
+.dpad .up    { grid-area: up; }
+.dpad .left  { grid-area: left; }
+.dpad .down  { grid-area: down; }
+.dpad .right { grid-area: right; }
+
+.fire-btn {
+  background: #e5484d;
+  color: #fff;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
+.fire-btn:hover {
+  background: #d63a3f;
+}
+
+@media (pointer: coarse) {
+  .touch-controls {
+    display: flex;
+  }
+}

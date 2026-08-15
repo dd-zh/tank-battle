@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>坦克大战 · Tank Battle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>坦克大战 <span>TANK BATTLE</span></h1>
+
+    <div class="hud">
+      <div class="hud-item">分数 <b id="score">0</b></div>
+      <div class="hud-item">生命 <b id="lives">3</b></div>
+      <div class="hud-item">关卡 <b id="level">1</b></div>
+      <div class="hud-item">敌人 <b id="enemies">0</b></div>
+    </div>
+
+    <div class="game-area">
+      <canvas id="game" width="600" height="520"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-box">
+          <h2 id="overlay-title">坦克大战</h2>
+          <p id="overlay-text">保护你的基地（旗帜），消灭所有敌方坦克。</p>
+          <button id="start-btn">开始游戏</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-info">
+      <p>
+        移动：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+        　射击：<kbd>空格</kbd> / <kbd>J</kbd>
+        　暂停：<kbd>P</kbd>
+      </p>
+    </div>
+
+    <div class="touch-controls" id="touch-controls">
+      <div class="dpad">
+        <button class="up" data-dir="0">▲</button>
+        <button class="left" data-dir="3">◀</button>
+        <button class="down" data-dir="2">▼</button>
+        <button class="right" data-dir="1">▶</button>
+      </div>
+      <button id="fire-btn" class="fire-btn">射击</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
